@@ -471,3 +471,15 @@ h1 span { color: var(--sage); }
   }
   .hero-visual .hero-branch { left: auto; right: -20px; width: 80px; height: 190px; }
 }
+
+
+/* Language navigation shares the existing menu on desktop and mobile. */
+.primary-nav { column-gap: 18px; }
+.primary-nav a { white-space: nowrap; }
+.primary-nav .language-link { text-transform: none; letter-spacing: .03em; font-weight: 700; }
+html[lang^="fr"] .brand-tagline { letter-spacing: .1em; white-space: nowrap; }
+@media (min-width: 801px) and (max-width: 1100px) {
+  .primary-nav { column-gap: 10px; }
+  .primary-nav a { letter-spacing: .08em; }
+  html[lang^="fr"] .brand-tagline { font-size: 10px; }
+}

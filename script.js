@@ -1,8 +1,13 @@
 "use strict";
 
+const isFrench = document.documentElement.lang.toLowerCase().startsWith("fr");
+const uiText = isFrench
+  ? { pause: "Mettre le défilement en pause", start: "Reprendre le défilement", consultation: "Consultation : " }
+  : { pause: "Pause scrolling", start: "Start scrolling", consultation: "Consultation: " };
+
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-nav");
-const navigationLinks = [...navigation.querySelectorAll("a")];
+const navigationLinks = [...navigation.querySelectorAll('a[href^="#"]')];
 const mobileViewport = window.matchMedia("(max-width: 800px)");
 
 function closeMenu() {
@@ -80,7 +85,24 @@ window.addEventListener("resize", updateActiveNavigation);
 window.addEventListener("load", updateActiveNavigation);
 updateActiveNavigation();
 
-const services = {
+const services = isFrench ? {
+  "nutrition": {
+    "title": "Coaching en nutrition",
+    "description": "Sortez du cycle des régimes, des doutes et des recommencements. Apprenez à composer des repas rassasiants, à comprendre vos besoins nutritionnels et à faire des choix qui soutiennent votre énergie, vos objectifs de poids et votre santé à long terme. Nous tiendrons compte des repas en famille, de votre horaire et de vos préférences pour que bien manger devienne un savoir-faire durable, que vous pourrez aussi transmettre à vos enfants."
+  },
+  "training": {
+    "title": "Entraînement individuel",
+    "description": "Sentez-vous plus à l’aise pour porter vos enfants, monter les escaliers et traverser des journées bien remplies. L’entraînement personnalisé part de votre niveau actuel pour vous aider à gagner en force, à améliorer votre condition physique et à bouger avec plus de confiance. Ensemble, nous trouverons un rythme qui vous stimule tout en respectant vos besoins de récupération, pour que la constance reste à votre portée."
+  },
+  "fitness": {
+    "title": "Entraînement en petit groupe",
+    "description": "Entraînez-vous aux côtés de femmes qui comprennent les exigences d’une vie bien remplie. Les séances en petit groupe apportent des encouragements, des liens et un élan collectif à votre routine. Grâce à la musculation et à des cours comme la Zumba et le Pilates, découvrez de nouvelles façons de vous sentir plus forte, de gagner en coordination et de vous sentir mieux dans votre corps."
+  },
+  "mindbody": {
+    "title": "Bien-être corps-esprit",
+    "description": "Quand vous passez une grande partie de la journée à répondre aux besoins des autres, il peut être difficile de reconnaître les vôtres. Les séances corps-esprit vous offrent un espace pour explorer les schémas émotionnels, le stress et les attentes qui influencent votre façon de prendre soin de vous. Grâce à la réflexion guidée et à des pratiques d’ancrage, nous favoriserons une meilleure connaissance de soi et un lien plus profond avec votre corps, vos valeurs et votre bien-être spirituel."
+  }
+} : {
   "nutrition": {
     "title": "Nutrition coaching",
     "description": "Move beyond the cycle of dieting, second-guessing, and starting over. Learn how to build satisfying meals, understand your nutritional needs, and make choices that support your energy, weight goals, and long-term health. We’ll work with your family meals, schedule, and preferences so that eating well becomes a skill you can rely on—and model for your children."
@@ -110,7 +132,7 @@ document.querySelectorAll("[data-service]").forEach((link) => {
     serviceTrigger = link;
     document.querySelector("#dialog-title").textContent = service.title;
     document.querySelector("#dialog-description").textContent = service.description;
-    document.querySelector("#dialog-book").href = `mailto:info@ylanawellness.com?subject=${encodeURIComponent("Consultation: " + service.title)}`;
+    document.querySelector("#dialog-book").href = `mailto:info@ylanawellness.com?subject=${encodeURIComponent(uiText.consultation + service.title)}`;
     dialog.showModal();
     document.body.classList.add("modal-open");
   });
@@ -185,7 +207,7 @@ dialog.addEventListener("close", () => {
     }
   }
   function updateToggle() {
-    toggle.textContent = playing ? "Pause scrolling" : "Start scrolling";
+    toggle.textContent = playing ? uiText.pause : uiText.start;
   }
   function stop() {
     playing = false;
